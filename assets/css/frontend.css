@@ -1,0 +1,354 @@
+/**
+ * Frontend Styles for AI Product Review Generator
+ */
+
+.ai-prg-container {
+    background: #fff;
+    border: 1px solid #e1e1e1;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.ai-prg-header h3 {
+    margin: 0 0 10px 0;
+    color: #333;
+    font-size: 1.5em;
+}
+
+.ai-prg-header p {
+    margin: 0 0 20px 0;
+    color: #666;
+    font-size: 0.95em;
+}
+
+.ai-prg-form {
+    margin-bottom: 20px;
+}
+
+.ai-prg-form-group {
+    margin-bottom: 15px;
+}
+
+.ai-prg-form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.ai-prg-form-row .ai-prg-form-group {
+    flex: 1;
+}
+
+.ai-prg-form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+}
+
+.ai-prg-form-group .required {
+    color: #e74c3c;
+}
+
+.ai-prg-form-group input,
+.ai-prg-form-group textarea,
+.ai-prg-form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.ai-prg-form-group input:focus,
+.ai-prg-form-group textarea:focus,
+.ai-prg-form-group select:focus {
+    outline: none;
+    border-color: #007cba;
+    box-shadow: 0 0 0 2px rgba(0, 124, 186, 0.1);
+}
+
+.ai-prg-form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.ai-prg-form-actions {
+    margin-top: 20px;
+}
+
+.ai-prg-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.ai-prg-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.ai-prg-btn-primary {
+    background: #007cba;
+    color: white;
+}
+
+.ai-prg-btn-primary:hover:not(:disabled) {
+    background: #005a87;
+}
+
+.ai-prg-btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.ai-prg-btn-secondary:hover:not(:disabled) {
+    background: #545b62;
+}
+
+.ai-prg-btn-success {
+    background: #28a745;
+    color: white;
+}
+
+.ai-prg-btn-success:hover:not(:disabled) {
+    background: #1e7e34;
+}
+
+.ai-prg-btn .spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: ai-prg-spin 1s linear infinite;
+}
+
+@keyframes ai-prg-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.ai-prg-result {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.ai-prg-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.ai-prg-result-header h4 {
+    margin: 0;
+    color: #333;
+}
+
+.ai-prg-result-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.ai-prg-review-content {
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    padding: 15px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.ai-prg-submit-form {
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    padding: 20px;
+}
+
+.ai-prg-rating {
+    display: flex;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.ai-prg-rating input[type="radio"] {
+    display: none;
+}
+
+.ai-prg-rating .star {
+    font-size: 24px;
+    color: #ddd;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.ai-prg-rating .star:hover,
+.ai-prg-rating .star.active {
+    color: #ffc107;
+}
+
+.ai-prg-rating input[type="radio"]:checked + .star,
+.ai-prg-rating input[type="radio"]:checked ~ .star {
+    color: #ffc107;
+}
+
+.ai-prg-messages {
+    margin-top: 15px;
+}
+
+.ai-prg-success {
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.ai-prg-error {
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+/* Modal Styles */
+.ai-prg-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-prg-modal-content {
+    background: white;
+    border-radius: 8px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.ai-prg-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.ai-prg-modal-header h3 {
+    margin: 0;
+}
+
+.ai-prg-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+}
+
+.ai-prg-modal-close:hover {
+    color: #333;
+}
+
+.ai-prg-modal-body {
+    padding: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .ai-prg-form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .ai-prg-result-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .ai-prg-result-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    
+    .ai-prg-modal-content {
+        width: 95%;
+        margin: 20px;
+    }
+}
+
+/* Integration with WooCommerce */
+.woocommerce .ai-prg-container {
+    margin: 30px 0;
+}
+
+.woocommerce .ai-prg-btn-primary {
+    background: #0073aa;
+}
+
+.woocommerce .ai-prg-btn-primary:hover:not(:disabled) {
+    background: #005177;
+}
+
+/* Accessibility */
+.ai-prg-btn:focus {
+    outline: 2px solid #007cba;
+    outline-offset: 2px;
+}
+
+.ai-prg-form-group input:focus,
+.ai-prg-form-group textarea:focus,
+.ai-prg-form-group select:focus {
+    outline: 2px solid #007cba;
+    outline-offset: 2px;
+}
+
+/* Loading States */
+.ai-prg-loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.ai-prg-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #007cba;
+    border-radius: 50%;
+    animation: ai-prg-spin 1s linear infinite;
+}
